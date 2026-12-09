@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE      = 'hello-lab'
+        IMAGE_TAG  = "${env.BUILD_NUMBER}"
+        KUBECONFIG = '/var/jenkins_home/kubeconfig'
+    }
+
+    options {
+        timeout(time: 10, unit: 'MINUTES')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                sh 'rm -rf src && cp -r /lab src && ls src'
+            }
+        }
+        stage('Unit tests') {
+            steps {
+                dir('src/app') {
+                    sh 'docker run --rm -v "$PWD":/app -w /app python-lab:3.12 pytest -q'
+                }
+            }
+        }
+        stage('Build image') {
+            steps {
+                dir('src/app') {
+                    sh 'docker build -t ${IMAGE}:${IMAGE_TAG} .'
+                }
+            }
+        }
+        stage('Deploy to Kubernetes') {
+            steps {
+                dir('src') {
+                    sh '''
+                      sed "s/IMAGE_TAG/${IMAGE_TAG}/g" k8s/deployment.yaml | kubectl apply -f -
+                      kubectl rollout status deployment/hello-lab --timeout=90s
+                    '''
+                }
+            }
+        }
+        stage('Smoke test') {
+            steps {
+                sh 'kubectl run smoke-${BUILD_NUMBER} --rm -i --restart=Never --image=python-lab:3.12 --image-pull-policy=Never -- python -c "import urllib.request;print(urllib.request.urlopen(\'http://hello-lab\').read().decode())"'
+            }
+        }
+    }
+
+    post {
+        success { echo "Deployed ${IMAGE}:${IMAGE_TAG}" }
+        failure {
+            echo 'Pipeline failed. Collecting debug info...'
+            sh 'kubectl get pods -l app=hello-lab -o wide || true'
+            sh 'kubectl get events --sort-by=.lastTimestamp | tail -15 || true'
+        }
+    }
+}

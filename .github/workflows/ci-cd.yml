@@ -1,0 +1,81 @@
+name: CI/CD - hello-lab
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# One run per branch at a time; a newer push cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: hello-lab
+  IMAGE_TAG: ${{ github.run_number }}
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - run: pip install -r app/requirements.txt
+      - name: pytest
+        working-directory: app
+        run: pytest -q
+
+  build-and-deploy:
+    name: Build, deploy to Kubernetes, smoke test
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t "$IMAGE:$IMAGE_TAG" app
+
+      - name: Create kind cluster (throwaway Kubernetes inside the runner)
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: lab
+
+      - name: Load image into cluster
+        run: kind load docker-image "$IMAGE:$IMAGE_TAG" --name lab
+
+      - name: Deploy
+        run: |
+          sed "s/IMAGE_TAG/${IMAGE_TAG}/g" k8s/deployment.yaml | kubectl apply -f -
+          kubectl rollout status deployment/hello-lab --timeout=90s
+
+      - name: Smoke test
+        run: |
+          kubectl run smoke --rm -i --restart=Never --image=curlimages/curl -- \
+            curl -sf http://hello-lab
+
+      - name: Debug info (runs only when something failed)
+        if: failure()
+        run: |
+          echo "::group::kubectl get pods"
+          kubectl get pods -o wide || true
+          echo "::endgroup::"
+          echo "::group::kubectl describe pods"
+          kubectl describe pods -l app=hello-lab || true
+          echo "::endgroup::"
+          echo "::group::kubectl logs (previous crash, then current)"
+          kubectl logs -l app=hello-lab --all-containers --previous --tail=30 --prefix || true
+          kubectl logs -l app=hello-lab --all-containers --tail=30 --prefix || true
+          echo "::endgroup::"
+          echo "::group::kubectl get events"
+          kubectl get events --sort-by=.lastTimestamp | tail -25 || true
+          echo "::endgroup::"
