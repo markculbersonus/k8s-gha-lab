@@ -5,7 +5,7 @@ VERSION = os.environ.get("APP_VERSION", "dev")
 
 @app.get("/")
 def index():
-    return jsonify(app="hello-lab", version=VERSION)
+    return jsonify(app="hello-lap", version=VERSION)
 
 @app.get("/healthz")
 def healthz():
