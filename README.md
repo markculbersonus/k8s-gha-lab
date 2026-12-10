@@ -26,6 +26,7 @@ fails. The `break/*` branches turn it into a repeatable troubleshooting exercise
 | `scripts/break.sh` | Injects Kubernetes failures into the local cluster |
 | `jenkins/Jenkinsfile` | The same pipeline as a declarative Jenkinsfile (Groovy), for comparison |
 | `docs/architecture.svg` | The diagram above |
+| `screenshots/` | Real terminal output from a hands-on troubleshooting session |
 
 ## The pipeline
 
@@ -71,6 +72,26 @@ Tear down with `kind delete cluster --name lab`.
 
 In scenarios 1, 2 and 4 the old pods keep serving traffic the whole time. The rolling update
 won't retire healthy pods until the new ones pass readiness.
+
+## Troubleshooting walkthrough (real output)
+
+Scenario 1 (`CrashLoopBackOff`), diagnosed by hand on a local kind cluster.
+
+**1. Spot the problem.** The new pod is in `CrashLoopBackOff` with 12 restarts. The two pods from the previous ReplicaSet are still `1/1 Running`, so the rolling update kept the service up.
+
+![kubectl get pods showing CrashLoopBackOff](screenshots/01-get-pods-crashloopbackoff.png)
+
+**2. Describe the pod.** `Command: python ap.py` (typo for `app.py`), `Last State: Terminated, Exit Code: 2`, and repeated `BackOff` events. Exit code 2 is Python failing to open the script, so this is a config error, not a resource or probe problem.
+
+![kubectl describe pod showing the bad command and exit code 2](screenshots/02-describe-pod-command-exitcode.png)
+
+**3. Confirm with the event timeline.** Events sorted by time show the container starting, failing and backing off over and over.
+
+![kubectl get events sorted by timestamp showing BackOff](screenshots/03-get-events-backoff.png)
+
+**4. Fix and verify.** After restoring the correct command, the broken ReplicaSet is gone and only the two healthy pods remain, with 0 restarts.
+
+![kubectl get pods after the fix showing 2 healthy pods](screenshots/04-get-pods-after-fix.png)
 
 ## Troubleshooting ladder
 
