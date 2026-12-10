@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">k8s-gha-lab: CI/CD from git push to a running Kubernetes Deployment</text>
+
+  <!-- Developer / repo -->
+  <rect x="30" y="80" width="170" height="110" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="115" y="108" text-anchor="middle" font-weight="600" fill="#0f172a">GitHub repo</text>
+  <text x="115" y="132" text-anchor="middle" fill="#334155">main</text>
+  <text x="115" y="152" text-anchor="middle" fill="#334155">break/* branches</text>
+  <text x="115" y="172" text-anchor="middle" fill="#64748b" font-size="12">push / PR / manual run</text>
+
+  <!-- Runner boundary -->
+  <rect x="240" y="60" width="730" height="420" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-dasharray="6 4"/>
+  <text x="260" y="84" fill="#2563eb" font-weight="600">GitHub Actions: ubuntu-latest runner (ephemeral)</text>
+
+  <!-- Job 1 -->
+  <rect x="270" y="105" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="365" y="133" text-anchor="middle" font-weight="600" fill="#1e3a8a">Job 1: Unit tests</text>
+  <text x="365" y="155" text-anchor="middle" fill="#1e3a8a" font-size="12">setup-python · pytest</text>
+
+  <!-- Job 2 steps -->
+  <rect x="510" y="105" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="605" y="133" text-anchor="middle" font-weight="600" fill="#1e3a8a">Docker build</text>
+  <text x="605" y="155" text-anchor="middle" fill="#1e3a8a" font-size="12">hello-lab:&lt;run_number&gt;</text>
+
+  <rect x="750" y="105" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="845" y="133" text-anchor="middle" font-weight="600" fill="#1e3a8a">kind cluster</text>
+  <text x="845" y="155" text-anchor="middle" fill="#1e3a8a" font-size="12">create · kind load image</text>
+
+  <text x="605" y="200" text-anchor="middle" fill="#64748b" font-size="12">Job 2 (needs: test)</text>
+
+  <!-- Cluster -->
+  <rect x="510" y="215" width="430" height="185" rx="10" fill="#ecfdf5" stroke="#059669"/>
+  <text x="530" y="238" fill="#065f46" font-weight="600">Kubernetes (kind) · apply + rollout status (90s gate)</text>
+  <rect x="530" y="255" width="120" height="58" rx="6" fill="#ffffff" stroke="#059669"/>
+  <text x="590" y="279" text-anchor="middle" fill="#065f46" font-weight="600">Service</text>
+  <text x="590" y="298" text-anchor="middle" fill="#065f46" font-size="12">:80 → :8000</text>
+  <rect x="690" y="255" width="230" height="130" rx="6" fill="#ffffff" stroke="#059669"/>
+  <text x="805" y="276" text-anchor="middle" fill="#065f46" font-weight="600">Deployment (2 replicas)</text>
+  <rect x="705" y="287" width="95" height="40" rx="5" fill="#d1fae5" stroke="#059669"/><text x="752" y="312" text-anchor="middle" fill="#065f46">pod</text>
+  <rect x="810" y="287" width="95" height="40" rx="5" fill="#d1fae5" stroke="#059669"/><text x="857" y="312" text-anchor="middle" fill="#065f46">pod</text>
+  <text x="805" y="350" text-anchor="middle" fill="#065f46" font-size="12">readiness + liveness on /healthz</text>
+  <text x="805" y="368" text-anchor="middle" fill="#065f46" font-size="12">CPU / memory requests + limits</text>
+  <line x1="650" y1="284" x2="700" y2="304" stroke="#059669" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Smoke + debug -->
+  <rect x="270" y="255" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="365" y="283" text-anchor="middle" font-weight="600" fill="#1e3a8a">Smoke test</text>
+  <text x="365" y="305" text-anchor="middle" fill="#1e3a8a" font-size="12">curl http://hello-lab</text>
+
+  <rect x="270" y="380" width="190" height="80" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="365" y="405" text-anchor="middle" font-weight="600" fill="#991b1b">Debug info</text>
+  <text x="365" y="425" text-anchor="middle" fill="#991b1b" font-size="12">if: failure()</text>
+  <text x="365" y="443" text-anchor="middle" fill="#991b1b" font-size="12">pods · describe · logs · events</text>
+
+  <!-- arrows -->
+  <line x1="200" y1="135" x2="266" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="460" y1="140" x2="506" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="700" y1="140" x2="746" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="845" y1="175" x2="845" y2="212" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="530" y1="290" x2="464" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M365,325 L365,376" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#r)"/>
+  <path d="M600,400 L600,420 L464,420" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#r)"/>
+  <text x="472" y="412" fill="#dc2626" font-size="12">on failure</text>
+
+  <!-- Break branches -->
+  <rect x="30" y="505" width="940" height="100" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="50" y="535" fill="#9a3412" font-weight="600">Break/fix scenarios (one branch each, every one fails in a different place)</text>
+  <text x="50" y="562" fill="#9a3412" font-size="13">break/1-crashloop → CrashLoopBackOff</text>
+  <text x="500" y="562" fill="#9a3412" font-size="13">break/2-bad-image-tag → ImagePullBackOff</text>
+  <text x="50" y="587" fill="#9a3412" font-size="13">break/3-failing-test → pytest fails, deploy skipped</text>
+  <text x="500" y="587" fill="#9a3412" font-size="13">break/4-bad-readiness → 0/1 Ready, probe 404, rollout timeout</text>
+  <line x1="115" y1="190" x2="115" y2="506" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>
