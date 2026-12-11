@@ -1,78 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
-  </defs>
-  <rect width="1000" height="620" fill="#ffffff"/>
-  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">k8s-gha-lab: CI/CD from git push to a running Kubernetes Deployment</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
+<title id="t">K8S-GHA-LAB</title><desc id="d">A push runs unit tests, builds an image, creates a kind cluster, loads the image, deploys two replicas, and runs a smoke test. Failures collect debug information. Four break branches each fail at a different stage.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071428"/><stop offset="1" stop-color="#122c4e"/></linearGradient>
+<linearGradient id="card" x2="1" y2="1"><stop stop-color="#15365f"/><stop offset="1" stop-color="#0e2747"/></linearGradient>
+<linearGradient id="primary" x2="1" y2="1"><stop stop-color="#1767b0"/><stop offset="1" stop-color="#124a86"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#2b8ae6" stop-opacity=".22"/><stop offset="1" stop-color="#2b8ae6" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6ea5d9" stroke-opacity=".08"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#38bdf8"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a78bfa"/></marker>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.h{font-size:34px;font-weight:700;fill:#f8fafc;letter-spacing:.5px}.s{font-size:21px;fill:#7dd3fc}
+.n{font-size:19px;font-weight:700;fill:#f8fafc}.b{font-size:16px;fill:#c4d9ee}.l{font-size:15px;fill:#a9c8e6}
+.tag{font-size:17px;font-weight:700;fill:#fff}
+.c{fill:url(#card);stroke:#3b82c4;stroke-width:1.8}.p{fill:url(#primary);stroke:#7dd3fc;stroke-width:2.2}
+.g{fill:#1d2757;stroke:#a78bfa;stroke-width:2}
+.z{fill:#0b2140;fill-opacity:.65;stroke:#4ea8f4;stroke-width:2}
+.i{fill:none;stroke:#8fd0ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:none;stroke:#38bdf8;stroke-width:2.5;marker-end:url(#a)}
+.x{fill:none;stroke:#a78bfa;stroke-width:2.2;stroke-dasharray:8 6;marker-end:url(#r);animation:m 1.6s linear infinite}
+@keyframes m{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.x{animation:none}}
+</style></defs>
+<rect width="1440" height="900" fill="url(#bg)"/><rect width="1440" height="900" fill="url(#grid)"/>
+<ellipse cx="720" cy="330" rx="760" ry="420" fill="url(#glow)"/>
+<text class="h" x="60" y="66">K8S-GHA-LAB</text><text class="s" x="60" y="102">Git push • GitHub Actions • Running Kubernetes deployment</text>
 
-  <!-- Developer / repo -->
-  <rect x="30" y="80" width="170" height="110" rx="10" fill="#f1f5f9" stroke="#64748b"/>
-  <text x="115" y="108" text-anchor="middle" font-weight="600" fill="#0f172a">GitHub repo</text>
-  <text x="115" y="132" text-anchor="middle" fill="#334155">main</text>
-  <text x="115" y="152" text-anchor="middle" fill="#334155">break/* branches</text>
-  <text x="115" y="172" text-anchor="middle" fill="#64748b" font-size="12">push / PR / manual run</text>
-
-  <!-- Runner boundary -->
-  <rect x="240" y="60" width="730" height="420" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-dasharray="6 4"/>
-  <text x="260" y="84" fill="#2563eb" font-weight="600">GitHub Actions: ubuntu-latest runner (ephemeral)</text>
-
-  <!-- Job 1 -->
-  <rect x="270" y="105" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="365" y="133" text-anchor="middle" font-weight="600" fill="#1e3a8a">Job 1: Unit tests</text>
-  <text x="365" y="155" text-anchor="middle" fill="#1e3a8a" font-size="12">setup-python · pytest</text>
-
-  <!-- Job 2 steps -->
-  <rect x="510" y="105" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="605" y="133" text-anchor="middle" font-weight="600" fill="#1e3a8a">Docker build</text>
-  <text x="605" y="155" text-anchor="middle" fill="#1e3a8a" font-size="12">hello-lab:&lt;run_number&gt;</text>
-
-  <rect x="750" y="105" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="845" y="133" text-anchor="middle" font-weight="600" fill="#1e3a8a">kind cluster</text>
-  <text x="845" y="155" text-anchor="middle" fill="#1e3a8a" font-size="12">create · kind load image</text>
-
-  <text x="605" y="200" text-anchor="middle" fill="#64748b" font-size="12">Job 2 (needs: test)</text>
-
-  <!-- Cluster -->
-  <rect x="510" y="215" width="430" height="185" rx="10" fill="#ecfdf5" stroke="#059669"/>
-  <text x="530" y="238" fill="#065f46" font-weight="600">Kubernetes (kind) · apply + rollout status (90s gate)</text>
-  <rect x="530" y="255" width="120" height="58" rx="6" fill="#ffffff" stroke="#059669"/>
-  <text x="590" y="279" text-anchor="middle" fill="#065f46" font-weight="600">Service</text>
-  <text x="590" y="298" text-anchor="middle" fill="#065f46" font-size="12">:80 → :8000</text>
-  <rect x="690" y="255" width="230" height="130" rx="6" fill="#ffffff" stroke="#059669"/>
-  <text x="805" y="276" text-anchor="middle" fill="#065f46" font-weight="600">Deployment (2 replicas)</text>
-  <rect x="705" y="287" width="95" height="40" rx="5" fill="#d1fae5" stroke="#059669"/><text x="752" y="312" text-anchor="middle" fill="#065f46">pod</text>
-  <rect x="810" y="287" width="95" height="40" rx="5" fill="#d1fae5" stroke="#059669"/><text x="857" y="312" text-anchor="middle" fill="#065f46">pod</text>
-  <text x="805" y="350" text-anchor="middle" fill="#065f46" font-size="12">readiness + liveness on /healthz</text>
-  <text x="805" y="368" text-anchor="middle" fill="#065f46" font-size="12">CPU / memory requests + limits</text>
-  <line x1="650" y1="284" x2="700" y2="304" stroke="#059669" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Smoke + debug -->
-  <rect x="270" y="255" width="190" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="365" y="283" text-anchor="middle" font-weight="600" fill="#1e3a8a">Smoke test</text>
-  <text x="365" y="305" text-anchor="middle" fill="#1e3a8a" font-size="12">curl http://hello-lab</text>
-
-  <rect x="270" y="380" width="190" height="80" rx="8" fill="#fee2e2" stroke="#dc2626"/>
-  <text x="365" y="405" text-anchor="middle" font-weight="600" fill="#991b1b">Debug info</text>
-  <text x="365" y="425" text-anchor="middle" fill="#991b1b" font-size="12">if: failure()</text>
-  <text x="365" y="443" text-anchor="middle" fill="#991b1b" font-size="12">pods · describe · logs · events</text>
-
-  <!-- arrows -->
-  <line x1="200" y1="135" x2="266" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="460" y1="140" x2="506" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="700" y1="140" x2="746" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="845" y1="175" x2="845" y2="212" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="530" y1="290" x2="464" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M365,325 L365,376" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#r)"/>
-  <path d="M600,400 L600,420 L464,420" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#r)"/>
-  <text x="472" y="412" fill="#dc2626" font-size="12">on failure</text>
-
-  <!-- Break branches -->
-  <rect x="30" y="505" width="940" height="100" rx="10" fill="#fff7ed" stroke="#ea580c"/>
-  <text x="50" y="535" fill="#9a3412" font-weight="600">Break/fix scenarios (one branch each, every one fails in a different place)</text>
-  <text x="50" y="562" fill="#9a3412" font-size="13">break/1-crashloop → CrashLoopBackOff</text>
-  <text x="500" y="562" fill="#9a3412" font-size="13">break/2-bad-image-tag → ImagePullBackOff</text>
-  <text x="50" y="587" fill="#9a3412" font-size="13">break/3-failing-test → pytest fails, deploy skipped</text>
-  <text x="500" y="587" fill="#9a3412" font-size="13">break/4-bad-readiness → 0/1 Ready, probe 404, rollout timeout</text>
-  <line x1="115" y1="190" x2="115" y2="506" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+<rect class="c" x="60" y="215" width="240" height="130" rx="14"/>
+<svg x="76" y="242" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg>
+<text class="n" x="120" y="264">GitHub repo</text>
+<text class="b" x="120" y="288">main</text>
+<text class="b" x="120" y="312">break/* branches</text>
+<rect class="z" x="370" y="165" width="1010" height="490" rx="20"/><rect x="396" y="148" width="238" height="34" rx="9" fill="#1478b8"/><text class="tag" x="414" y="171">GitHub Actions runner</text>
+<rect class="c" x="400" y="215" width="280" height="130" rx="14"/>
+<svg x="416" y="242" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M16 2 28 7v9c0 8-5 12-12 15C9 28 4 24 4 16V7ZM10 16l4 4 8-9"/></svg>
+<text class="n" x="460" y="264">Unit tests</text>
+<text class="b" x="460" y="288">Job 1</text>
+<text class="b" x="460" y="312">pytest</text>
+<rect class="c" x="735" y="215" width="280" height="130" rx="14"/>
+<svg x="751" y="242" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M16 2 28 9v14l-12 7-12-7V9ZM16 9v14M10 12l12 8M22 12l-12 8"/></svg>
+<text class="n" x="795" y="264">Docker build</text>
+<text class="b" x="795" y="288">Job 2</text>
+<text class="b" x="795" y="312">hello-lab image</text>
+<rect class="c" x="1070" y="215" width="280" height="130" rx="14"/>
+<svg x="1086" y="242" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M9 25h15a6 6 0 0 0 0-12h-2A8 8 0 0 0 7 15a5 5 0 0 0 2 10Z"/></svg>
+<text class="n" x="1130" y="264">kind cluster</text>
+<text class="b" x="1130" y="288">Create cluster</text>
+<text class="b" x="1130" y="312">Load image</text>
+<path class="f" d="M300 280H398"/>
+<path class="f" d="M680 280H733"/>
+<path class="f" d="M1015 280H1068"/>
+<path class="f" d="M1210 345V398"/>
+<rect class="z" x="735" y="400" width="615" height="225" rx="20" stroke-dasharray="11 7"/><rect x="761" y="383" width="238" height="34" rx="9" fill="#1478b8"/><text class="tag" x="779" y="406">Kubernetes deployment</text>
+<rect class="c" x="1070" y="440" width="250" height="160" rx="14"/>
+<svg x="1086" y="471" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M16 2 28 9v14l-12 7-12-7V9ZM16 9v14M10 12l12 8M22 12l-12 8"/></svg>
+<text class="n" x="1130" y="492">2 app pods</text>
+<text class="b" x="1130" y="517">Health probes</text>
+<text class="b" x="1130" y="540">CPU and memory</text>
+<text class="b" x="1130" y="563">limits</text>
+<rect class="c" x="765" y="440" width="235" height="160" rx="14"/>
+<svg x="781" y="482" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M9 25h15a6 6 0 0 0 0-12h-2A8 8 0 0 0 7 15a5 5 0 0 0 2 10Z"/></svg>
+<text class="n" x="825" y="504">Service</text>
+<text class="b" x="825" y="528">Port 80 to 8000</text>
+<text class="b" x="825" y="552">90s rollout gate</text>
+<path class="f" d="M1000 520H1068"/>
+<rect class="c" x="400" y="400" width="280" height="90" rx="14"/>
+<svg x="416" y="419" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M2 17h7l4-9 6 17 4-8h7"/></svg>
+<text class="n" x="460" y="440">Smoke test</text>
+<text class="b" x="460" y="465">curl the service</text>
+<rect class="g" x="400" y="535" width="280" height="100" rx="14"/>
+<svg x="416" y="548" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M20 4a8 8 0 0 0-8 11L3 24l5 5 9-9a8 8 0 0 0 11-9l-5 4-5-5Z"/></svg>
+<text class="n" x="460" y="568">Debug info</text>
+<text class="b" x="460" y="594">Logs and events,</text>
+<text class="b" x="460" y="616">on failure only</text>
+<path class="f" d="M735 445H682"/>
+<path class="x" d="M540 490V533"/>
+<path class="x" d="M735 585H682"/>
+<rect class="z" x="60" y="710" width="1320" height="145" rx="20" stroke-dasharray="11 7"/><rect x="86" y="693" width="295" height="34" rx="9" fill="#1478b8"/><text class="tag" x="104" y="716">Break/fix practice branches</text>
+<rect class="c" x="85" y="742" width="305" height="90" rx="14"/>
+<svg x="101" y="761" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M20 4a8 8 0 0 0-8 11L3 24l5 5 9-9a8 8 0 0 0 11-9l-5 4-5-5Z"/></svg>
+<text class="n" x="145" y="782">1-crashloop</text>
+<text class="b" x="145" y="807">CrashLoopBackOff</text>
+<rect class="c" x="405" y="742" width="305" height="90" rx="14"/>
+<svg x="421" y="761" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M20 4a8 8 0 0 0-8 11L3 24l5 5 9-9a8 8 0 0 0 11-9l-5 4-5-5Z"/></svg>
+<text class="n" x="465" y="782">2-bad-image-tag</text>
+<text class="b" x="465" y="807">ImagePullBackOff</text>
+<rect class="c" x="725" y="742" width="305" height="90" rx="14"/>
+<svg x="741" y="761" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M20 4a8 8 0 0 0-8 11L3 24l5 5 9-9a8 8 0 0 0 11-9l-5 4-5-5Z"/></svg>
+<text class="n" x="785" y="782">3-failing-test</text>
+<text class="b" x="785" y="807">pytest fails, no deploy</text>
+<rect class="c" x="1045" y="742" width="305" height="90" rx="14"/>
+<svg x="1061" y="761" width="32" height="32" viewBox="0 0 32 32" class="i"><path d="M20 4a8 8 0 0 0-8 11L3 24l5 5 9-9a8 8 0 0 0 11-9l-5 4-5-5Z"/></svg>
+<text class="n" x="1105" y="782">4-bad-readiness</text>
+<text class="b" x="1105" y="807">Probe 404, timeout</text>
+<path class="x" d="M180 692V347"/>
 </svg>
